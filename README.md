@@ -1,0 +1,1 @@
+# CV_Mini_project_Dental_Segmentation
