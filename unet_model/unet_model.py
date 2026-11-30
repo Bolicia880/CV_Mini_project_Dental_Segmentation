@@ -70,7 +70,7 @@ def train_unet(
     batch_size: int,
     epochs: int,
     lr: float,
-    num_workers: int = 2,
+    num_workers: int,
     seed: int,
 ):
     """U-Net 학습 및 검증 루프 (최고 성능 가중치 자동 저장)"""
