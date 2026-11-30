@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 from tqdm.auto import tqdm
 
-def get_unet_transform(img_size: int = 256):
+def get_unet_transform(img_size: int):
   # 이미지 전처리
   return transforms.Compose([
     transforms.Resize((IMG_SIZE, IMG_SIZE)),
@@ -21,7 +21,7 @@ def get_unet_transform(img_size: int = 256):
     ),
 ])
 
-def _rasterize_gt_mask(lbl_path, size: int = 256) -> np.ndarray:
+def _rasterize_gt_mask(lbl_path, size: int) -> np.ndarray:
     """JSON 폴리곤 좌표를 2D 이진 마스크(0/1)로 변환 (모듈 독립 실행용)"""
     meta = json.loads(Path(lbl_path).read_text(encoding="utf-8-sig"))
     mask = np.zeros((size, size), dtype=np.uint8)
@@ -33,7 +33,7 @@ def _rasterize_gt_mask(lbl_path, size: int = 256) -> np.ndarray:
 class TeethSegmentationDataset(Dataset):
     """치아 이미지-마스크 쌍 PyTorch Dataset"""
 
-    def __init__(self, data_pairs, img_size: int = 256):
+    def __init__(self, data_pairs, img_size: int):
         self.data_pairs = data_pairs
         self.img_size = img_size
         self.transform = get_unet_transform(img_size)
@@ -66,11 +66,12 @@ def train_unet(
     val_pairs,
     device,
     save_path,
-    img_size: int = 256,
-    batch_size: int = 32,
-    epochs: int = 30,
-    lr: float = 5e-3,
+    img_size: int,
+    batch_size: int,
+    epochs: int,
+    lr: float,
     num_workers: int = 2,
+    seed: int,
 ):
     """U-Net 학습 및 검증 루프 (최고 성능 가중치 자동 저장)"""
     train_loader = DataLoader(
@@ -149,7 +150,7 @@ def train_unet(
     return optimizer
 
 
-def make_unet_predict_fn(model, device, img_size: int = 256):
+def make_unet_predict_fn(model, device, img_size: int):
     """공통 evaluate_model 규격(img_rgb, meta -> 256x256 0/1 마스크)에 맞춘 예측 함수 반환"""
     transform = get_unet_transform(img_size)
     model.eval()
