@@ -57,7 +57,7 @@ def build_unet(device, encoder_name: str, encoder_weights: str, in_channels: int
         encoder_weights: str = "imagenet",
         in_channels: int = 3,
         classes: int = 2,
-    ).to(device)
+    )
     return model
 
 def train_unet(
