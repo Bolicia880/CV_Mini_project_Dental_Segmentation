@@ -50,7 +50,7 @@ class TeethSegmentationDataset(Dataset):
         mask = _rasterize_gt_mask(label_path, size=self.img_size)
         return image_tensor, torch.from_numpy(mask).long()
 
-def build_unet(device, encoder_name: str = "resnet34", classes: int = 2):
+def build_unet(device, encoder_name: str, encoder_weights: str, in_channels: int, classes: int):
     """ U-Net 모델 생성"""
     model = smp.Unet(
         encoder_name=encoder_name,
