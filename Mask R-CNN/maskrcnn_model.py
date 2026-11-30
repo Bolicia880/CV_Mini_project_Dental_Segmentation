@@ -35,7 +35,7 @@ def _polygon_to_points(seg, w: int, h: int, s: int):
 class ToothInstanceDataset(Dataset):
     """[원본 4번 셀 ToothDataset] 치아 개별 인스턴스(masks, boxes, labels) 반환 데이터셋"""
 
-    def __init__(self, items, img_size: int = 256, train: bool = False, min_instance_pixels: int = 20):
+    def __init__(self, items, img_size: int, train: bool, min_instance_pixels: int):
         self.items = items
         self.img_size = img_size
         self.train = train
@@ -106,11 +106,11 @@ def maskrcnn_collate_fn(batch):
 
 
 def build_maskrcnn(
-    img_size: int = 256,
-    num_classes: int = 2,
-    scratch: bool = False,
+    img_size: int,
+    num_classes: int ,
+    scratch: bool,
     anchor_sizes=None,
-    box_nms_thr: float = 0.5,
+    box_nms_thr: float,
 ):
     """[원본 5번 셀 build_model] ResNet50-FPN 기반 Mask R-CNN 생성"""
     kwargs = dict(
@@ -152,7 +152,7 @@ def _set_bn_eval(model):
             m.eval()
 
 
-def _train_one_epoch(model, loader, optimizer, scaler, device, use_amp, warmup_iters=0):
+def _train_one_epoch(model, loader, optimizer, scaler, device, use_amp, warmup_iters=int):
     model.train()
     warmup_sched = None
     if warmup_iters > 0:
@@ -201,16 +201,16 @@ def train_maskrcnn(
     val_pairs,
     device,
     save_dir,
-    img_size: int = 256,
-    batch_size: int = 4,
-    epochs: int = 30,
-    lr: float = 5e-3,
-    lr_step: int = 8,
-    warmup_iters: int = 500,
-    min_instance_pixels: int = 20,
-    num_workers: int = 2,
-    seed: int = 42,
-    resume: bool = True,
+    img_size: int,
+    batch_size: int,
+    epochs: int,
+    lr: float,
+    lr_step: int,
+    warmup_iters: int,
+    min_instance_pixels: int,
+    num_workers: int,
+    seed: int,
+    resume: bool,
 ):
     """[원본 8번 셀 train] Mask R-CNN 학습, 이어하기(last.pt), 최고 성능(best.pt) 저장"""
     use_amp = device.type == "cuda"
