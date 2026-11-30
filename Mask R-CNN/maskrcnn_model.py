@@ -110,7 +110,7 @@ def build_maskrcnn(
     num_classes: int ,
     scratch: bool,
     anchor_sizes=None,
-    box_nms_thr: float,
+    box_nms_thr: float = 0.5,
 ):
     """[원본 5번 셀 build_model] ResNet50-FPN 기반 Mask R-CNN 생성"""
     kwargs = dict(
