@@ -53,11 +53,10 @@ class TeethSegmentationDataset(Dataset):
 def build_unet(device, encoder_name: str, encoder_weights: str, in_channels: int, classes: int):
     """ U-Net 모델 생성"""
     model = smp.Unet(
-        device,
-        encoder_name: str,
-        encoder_weights: str,
-        in_channels: int,
-        classes: int,
+        encoder_name: str = "resnet34",
+        encoder_weights: str = "imagenet",
+        in_channels: int = 3,
+        classes: int = 2,
     ).to(device)
     return model
 
