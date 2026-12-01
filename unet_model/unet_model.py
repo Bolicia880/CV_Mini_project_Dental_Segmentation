@@ -13,7 +13,7 @@ from tqdm.auto import tqdm
 def get_unet_transform(img_size: int):
   # 이미지 전처리
   return transforms.Compose([
-    transforms.Resize((IMG_SIZE, IMG_SIZE)),
+    transforms.Resize((img_size, img_size)),
     transforms.ToTensor(),  # (H, W, RGB) → (RGB, H, W), 픽셀을 0~1로 변환
     transforms.Normalize(
         mean=[0.485, 0.456, 0.406],
