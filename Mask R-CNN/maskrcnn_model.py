@@ -165,7 +165,7 @@ def _set_bn_eval(model):
         if isinstance(m, torch.nn.modules.batchnorm._BatchNorm):
             m.eval()
 
-def _train_one_epoch(model, loader, optimizer, scaler, device, use_amp, warmup_iters=int):
+def _train_one_epoch(model, loader, optimizer, scaler, device, use_amp, warmup_iters: int=0):
     model.train() # 학습 모드
     warmup_sched = None
 
