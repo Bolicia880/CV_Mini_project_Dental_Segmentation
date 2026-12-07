@@ -18,3 +18,7 @@
 3. 모델 학습(1. 고전 기법, 2. Mask R- CNN, 3. U-Net, 4. SAM 2.1)
 4. 결과 도출
 5. 결과 통합 평가
+
+## 다운로드 경로와 폴더 구조
+- [치아 이미지 다운로드 경로](https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&dataSetSn=71688)
+- 폴더 구조: 개방 데이터 -> 데이터 -> Validation -> 1. 원천 데이터, 2. 라벨링 데이터
