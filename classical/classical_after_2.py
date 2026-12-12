@@ -492,19 +492,27 @@ def run_classical_after_experiment(
         axes = np.atleast_2d(axes)
         for i, r in enumerate(recs):
             axes[i, 0].imshow(r["img"])
-            axes[i, 0].set_title(r["stem"], fontsize=10)
+            axes[i, 0].set_title(f"Case {i + 1}: {r['stem']} (Original)", fontsize=10)
+
             axes[i, 1].imshow(r["gt"], cmap="gray", vmin=0, vmax=1)
-            axes[i, 1].set_title("정답", fontsize=10)
+            axes[i, 1].set_title("Ground Truth", fontsize=10)
+
             axes[i, 2].imshow(r["before"], cmap="gray", vmin=0, vmax=1)
-            axes[i, 2].set_title(f"Before  IoU {r['iou_b']:.3f}", fontsize=10)
+            axes[i, 2].set_title(
+                f"Before IoU: {r['iou_b']:.4f} / Dice: {r['dice_b']:.4f}", fontsize=10
+            )
+
             axes[i, 3].imshow(r["after"], cmap="gray", vmin=0, vmax=1)
             axes[i, 3].set_title(
-                f"After  IoU {r['iou_a']:.3f}", fontsize=10, color="#2F5D50"
+                f"After IoU: {r['iou_a']:.4f} / Dice: {r['dice_a']:.4f}",
+                fontsize=10,
+                color="#2F5D50",
             )
             for ax in axes[i]:
                 ax.axis("off")
+
         plt.suptitle(title, fontsize=13)
-        plt.tight_layout()
+        plt.tight_layout(rect=[0, 0, 1, 0.94], h_pad=2.0)
         fig.savefig(comparison_dir / fname, dpi=150, bbox_inches="tight")
         plt.show()
 
